@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CalendarDays, Clock, MapPin, Music2, Music, Heart, Sparkles,
-  ChevronDown, Send, Camera
+  ChevronDown, Camera
 } from "lucide-react";
 
 // ✨ PERSONALIZE THESE DETAILS BEFORE PUBLISHING
@@ -19,7 +19,7 @@ const EVENT = {
 
 // Add a music file at public/music.mp3 to enable the music toggle.
 const MUSIC_PATH = `${import.meta.env.BASE_URL}music.mp3`;
-const RSVP_ENDPOINT = "https://formsubmit.co/ajax/solankimanish76330@gmail.com";
+const PAGE_BACKGROUND_PATH = `${import.meta.env.BASE_URL}images/background_image.jpeg`;
 
 const galleryImages = [
   `${import.meta.env.BASE_URL}images/engagement-1.jpg`,
@@ -219,95 +219,6 @@ function MusicToggle({ playing, musicError, onToggle }) {
   );
 }
 
-function RSVP() {
-  const [form, setForm] = useState({ name: "", guests: "1", attending: "yes", message: "" });
-  const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitError("");
-
-    try {
-      const response = await fetch(RSVP_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          _subject: "New engagement RSVP",
-          _url: window.location.href,
-          name: form.name.trim(),
-          attending: form.attending === "yes" ? "Joyfully accept" : "Sorry, can't make it",
-          guests: form.guests,
-          message: form.message.trim() || "(No message provided)"
-        })
-      });
-      const result = await response.json();
-
-      if (!response.ok || (result.success !== "true" && result.success !== true)) {
-        throw new Error(result.message || "The RSVP could not be sent. Please try again.");
-      }
-
-      setSubmitted(true);
-    } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : "Could not send your RSVP. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  return (
-    <section className="rsvp-section section" id="rsvp">
-      <div className="section-heading">
-        <span className="eyebrow">KINDLY RESPOND</span>
-        <h2>Will you join us?</h2>
-        <span className="ornament">❦</span>
-        <p>We would love to celebrate this special day with you.</p>
-      </div>
-      {submitted ? (
-        <div className="rsvp-success">
-          <Heart fill="currentColor" />
-          <h3>Thank you, {form.name}!</h3>
-          <p>Your RSVP was submitted. If this is the first submission, check solankimanish76330@gmail.com for FormSubmit's one-time activation email and verify it to start receiving responses.</p>
-          <button className="outline-button" onClick={() => setSubmitted(false)}>Edit response</button>
-        </div>
-      ) : (
-        <form className="rsvp-form" onSubmit={handleSubmit}>
-          <label>
-            Your name
-            <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Enter your name" />
-          </label>
-          <label>
-            Will you attend?
-            <select value={form.attending} onChange={(e) => setForm({ ...form, attending: e.target.value })}>
-              <option value="yes">Joyfully accept</option>
-              <option value="no">Sorry, can't make it</option>
-            </select>
-          </label>
-          <label>
-            Number of guests
-            <select value={form.guests} onChange={(e) => setForm({ ...form, guests: e.target.value })}>
-              {[1, 2, 3, 4, 5, 6].map((n) => <option value={n} key={n}>{n}</option>)}
-            </select>
-          </label>
-          <label>
-            A message for the couple (optional)
-            <textarea rows="3" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Write your wishes..." />
-          </label>
-          {submitError && <p className="rsvp-error" role="alert">{submitError}</p>}
-          <button className="gold-button" type="submit" disabled={isSubmitting}>
-            <Send size={16} /> {isSubmitting ? "Sending..." : "Send RSVP"}
-          </button>
-        </form>
-      )}
-    </section>
-  );
-}
-
 export default function App() {
   const [opened, setOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
@@ -352,7 +263,10 @@ export default function App() {
   };
 
   return (
-    <main className="app">
+    <main
+      className="app"
+      style={{ "--page-background-image": `url("${PAGE_BACKGROUND_PATH}")` }}
+    >
       <div className="ambient-glow" aria-hidden="true" />
       <Petals />
       <Fireworks active={opened} />
@@ -462,14 +376,11 @@ export default function App() {
               <div className="gallery-grid">
                 {galleryImages.map((src, index) => (
                   <motion.div className={`gallery-item gallery-item-${index + 1}`} key={src} whileHover={{ scale: 1.025 }}>
-                    <img src={src} alt={`Engagement celebration inspiration ${index + 1}`} loading="lazy" />
+                    <img src={src} alt={`Engagement celebration photo ${index + 1}`} loading="lazy" />
                   </motion.div>
                 ))}
               </div>
-              <p className="gallery-note">Replace these sample photos with your own beautiful memories.</p>
             </section>
-
-            <RSVP />
 
             <footer className="footer">
               <span className="footer-flower">✺</span>

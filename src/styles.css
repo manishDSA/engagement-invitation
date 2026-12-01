@@ -22,8 +22,9 @@ body { margin: 0; min-width: 320px; background: var(--deep); }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 .app { min-height: 100vh; overflow: hidden; position: relative; background:
-  radial-gradient(ellipse at 50% 0%, rgba(117, 42, 62, .32), transparent 48%),
-  linear-gradient(180deg, #3b101e 0%, #2a0b16 55%, #1e0710 100%); }
+  radial-gradient(ellipse at 50% 0%, rgba(117, 42, 62, .18), transparent 48%),
+  linear-gradient(180deg, rgba(59,16,30,.62) 0%, rgba(42,11,22,.72) 55%, rgba(30,7,16,.82) 100%),
+  var(--page-background-image) center top / cover fixed; }
 .ambient-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 15% 30%, rgba(207, 159, 87, .07), transparent 35%), radial-gradient(circle at 85% 70%, rgba(207, 159, 87, .06), transparent 35%); z-index: 0; }
 .petal-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
 .petal { position: absolute; top: -30px; width: var(--petal-size); height: calc(var(--petal-size) * 1.45); border-radius: 85% 15% 80% 20%; background: linear-gradient(135deg, #f3c8bd, #c87c82 70%); animation: fall linear infinite; filter: drop-shadow(0 2px 3px rgba(0,0,0,.12)); }
@@ -121,21 +122,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .gallery-item { overflow: hidden; height: 300px; border: 1px solid var(--line); padding: 5px; background: rgba(216,181,116,.08); }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.82); transition: transform .6s; }
 .gallery-item:hover img { transform: scale(1.06); }
-.gallery-note { text-align: center; color: #bca78b; font-size: 11px; margin-top: 18px; }
-.rsvp-section { background: radial-gradient(ellipse at center, rgba(101,32,52,.23), transparent 65%); }
-.rsvp-form { width: min(520px, 100%); margin: auto; display: grid; gap: 16px; }
-.rsvp-form label { display: grid; gap: 8px; color: var(--cream-muted); font-size: 12px; letter-spacing: .03em; }
-.rsvp-form input, .rsvp-form select, .rsvp-form textarea { width: 100%; background: rgba(23,5,12,.4); border: 1px solid rgba(216,181,116,.35); padding: 12px 14px; color: var(--cream); border-radius: 2px; outline: none; }
-.rsvp-form input:focus, .rsvp-form select:focus, .rsvp-form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(216,181,116,.1); }
-.rsvp-form option { background: #35101e; }
-.rsvp-form textarea { resize: vertical; }
-.rsvp-form .gold-button { width: 100%; }
-.rsvp-form .gold-button:disabled { cursor: wait; opacity: .7; }
-.rsvp-error { margin: 0; color: #ffb3aa; font-size: 13px; text-align: center; }
-.rsvp-success { text-align: center; max-width: 500px; margin: auto; border: 1px solid var(--line); padding: 35px; color: var(--gold-light); }
-.rsvp-success h3 { font: italic 34px "Cormorant Garamond", serif; }
-.rsvp-success p { color: var(--cream-muted); line-height: 1.7; font-size: 13px; }
-.rsvp-success button { margin-top: 12px; }
 .footer { text-align: center; padding: 65px 20px 40px; border-top: 1px solid rgba(216,181,116,.16); }
 .footer-flower { color: var(--gold); font-size: 32px; }
 .footer p { color: var(--cream-muted); font: italic 18px "Cormorant Garamond", serif; }
