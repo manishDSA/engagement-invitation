@@ -128,7 +128,7 @@ function MusicToggle() {
   const [playing, setPlaying] = useState(false);
   const [audio] = useState(() => {
     if (typeof window === "undefined") return null;
-    const element = new Audio(MUSIC_PATH);
+    const element = new Audio();
     element.loop = true;
     element.volume = 0.45;
     return element;
@@ -141,6 +141,7 @@ function MusicToggle() {
       setPlaying(false);
     } else {
       try {
+        audio.src = MUSIC_PATH;
         await audio.play();
         setPlaying(true);
       } catch {
