@@ -19,7 +19,7 @@ const EVENT = {
 
 // Add a music file at public/music.mp3 to enable the music toggle.
 const MUSIC_PATH = `${import.meta.env.BASE_URL}music.mp3`;
-const PAGE_BACKGROUND_PATH = `${import.meta.env.BASE_URL}images/background_image.jpeg`;
+const GALLERY_BACKGROUND_PATH = `${import.meta.env.BASE_URL}images/background_image.jpeg`;
 
 const galleryImages = [
   `${import.meta.env.BASE_URL}images/engagement-1.jpg`,
@@ -263,10 +263,7 @@ export default function App() {
   };
 
   return (
-    <main
-      className="app"
-      style={{ "--page-background-image": `url("${PAGE_BACKGROUND_PATH}")` }}
-    >
+    <main className="app">
       <div className="ambient-glow" aria-hidden="true" />
       <Petals />
       <Fireworks active={opened} />
@@ -367,7 +364,10 @@ export default function App() {
               </a>
             </section>
 
-            <section className="gallery-section section">
+            <section
+              className="gallery-section section"
+              style={{ "--gallery-background-image": `url("${GALLERY_BACKGROUND_PATH}")` }}
+            >
               <div className="section-heading">
                 <span className="eyebrow">LOVE IN EVERY FRAME</span>
                 <h2>Moments to remember</h2>
@@ -375,9 +375,9 @@ export default function App() {
               </div>
               <div className="gallery-grid">
                 {galleryImages.map((src, index) => (
-                  <motion.div className={`gallery-item gallery-item-${index + 1}`} key={src} whileHover={{ scale: 1.025 }}>
+                  <div className={`gallery-item gallery-item-${index + 1}`} key={src}>
                     <img src={src} alt={`Engagement celebration photo ${index + 1}`} loading="lazy" />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </section>
