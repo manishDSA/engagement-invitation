@@ -8,7 +8,7 @@ A responsive React + JavaScript digital invitation with a royal maroon-and-gold 
 - Countdown timer
 - Event date, time, venue, and Google Maps directions
 - Engagement photo gallery using local images
-- Supplied photo as the opening-screen background and middle gallery photo
+- Supplied photo inside the opening invitation frame and as the middle gallery photo
 - Background music control
 - Responsive layouts and reduced-motion support
 
@@ -37,7 +37,7 @@ Open `src/App.jsx` and edit the `EVENT` object near the top:
 - `address`
 - `message`
 
-The gallery uses `public/images/engagement-1.jpg`, `public/images/background_image.jpeg`, and `public/images/engagement-3.jpg`. The supplied background photo also appears behind the opening invitation screen.
+The gallery uses `public/images/engagement-1.jpg`, `public/images/background_image.jpeg`, and `public/images/engagement-3.jpg`. The supplied photo also appears inside the opening invitation frame.
 
 ## Background music
 

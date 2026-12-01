@@ -274,14 +274,16 @@ export default function App() {
         {!opened ? (
           <motion.section
             className="opening-screen"
-            style={{ "--opening-background-image": `url("${BACKGROUND_IMAGE_PATH}")` }}
             key="opening"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.65 }}
           >
-            <div className="opening-frame">
+            <div
+              className="opening-frame"
+              style={{ "--opening-background-image": `url("${BACKGROUND_IMAGE_PATH}")` }}
+            >
               <div className="corner corner-tl" />
               <div className="corner corner-tr" />
               <div className="corner corner-bl" />
