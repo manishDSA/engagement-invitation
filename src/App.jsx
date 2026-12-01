@@ -7,10 +7,10 @@ import {
 
 // ✨ PERSONALIZE THESE DETAILS BEFORE PUBLISHING
 const EVENT = {
-  groom: "Brother's Name",
-  bride: "Partner's Name",
-  date: "2027-02-14T19:00:00", // YYYY-MM-DDTHH:mm:ss (local time)
-  displayDate: "14 February 2027",
+  groom: "Lokendra Solanki",
+  bride: "Ayushi Sharma",
+  date: "2026-12-14T19:00:00", // YYYY-MM-DDTHH:mm:ss (local time)
+  displayDate: "14 December 2026",
   time: "7:00 PM onwards",
   venue: "The Royal Celebration Hall",
   address: "Your City, India",
