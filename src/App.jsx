@@ -11,9 +11,9 @@ const EVENT = {
   bride: "Ayushi Sharma",
   date: "2026-12-14T19:00:00", // YYYY-MM-DDTHH:mm:ss (local time)
   displayDate: "14 December 2026",
-  time: "7:00 PM onwards",
-  venue: "The Royal Celebration Hall",
-  address: "Your City, India",
+  time: "1:00 PM",
+  venue: "Wingston A Treehouse Hotel",
+  address: "Mathura, India",
   message: "With the blessings of our families, we invite you to join us as we celebrate the beginning of a beautiful journey."
 };
 
