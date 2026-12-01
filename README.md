@@ -21,6 +21,10 @@ npm run dev
 
 Visit the URL shown by Vite (usually http://localhost:5173).
 
+## Share online
+
+The `main` branch deploys to GitHub Pages at https://manishdsa.github.io/engagement-invitation/ after the Pages workflow completes. In the repository settings, ensure **Pages → Build and deployment → Source** is set to **GitHub Actions**.
+
 ## Personalize
 
 Open `src/App.jsx` and edit the `EVENT` object near the top:

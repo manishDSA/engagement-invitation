@@ -18,13 +18,13 @@ const EVENT = {
 };
 
 // Add a music file at public/music.mp3 to enable the music toggle.
-const MUSIC_PATH = "/music.mp3";
+const MUSIC_PATH = `${import.meta.env.BASE_URL}music.mp3`;
 const RSVP_ENDPOINT = "https://formsubmit.co/ajax/solankimanish76330@gmail.com";
 
 const galleryImages = [
-  "/images/engagement-1.jpg",
-  "/images/engagement-2.jpg",
-  "/images/engagement-3.jpg"
+  `${import.meta.env.BASE_URL}images/engagement-1.jpg`,
+  `${import.meta.env.BASE_URL}images/engagement-2.jpg`,
+  `${import.meta.env.BASE_URL}images/engagement-3.jpg`
 ];
 
 function Petals() {
