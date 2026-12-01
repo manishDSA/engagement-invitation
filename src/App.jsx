@@ -19,11 +19,11 @@ const EVENT = {
 
 // Add a music file at public/music.mp3 to enable the music toggle.
 const MUSIC_PATH = `${import.meta.env.BASE_URL}music.mp3`;
-const GALLERY_BACKGROUND_PATH = `${import.meta.env.BASE_URL}images/background_image.jpeg`;
+const BACKGROUND_IMAGE_PATH = `${import.meta.env.BASE_URL}images/background_image.jpeg`;
 
 const galleryImages = [
   `${import.meta.env.BASE_URL}images/engagement-1.jpg`,
-  `${import.meta.env.BASE_URL}images/engagement-2.jpg`,
+  BACKGROUND_IMAGE_PATH,
   `${import.meta.env.BASE_URL}images/engagement-3.jpg`
 ];
 
@@ -274,6 +274,7 @@ export default function App() {
         {!opened ? (
           <motion.section
             className="opening-screen"
+            style={{ "--opening-background-image": `url("${BACKGROUND_IMAGE_PATH}")` }}
             key="opening"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -364,10 +365,7 @@ export default function App() {
               </a>
             </section>
 
-            <section
-              className="gallery-section section"
-              style={{ "--gallery-background-image": `url("${GALLERY_BACKGROUND_PATH}")` }}
-            >
+            <section className="gallery-section section">
               <div className="section-heading">
                 <span className="eyebrow">LOVE IN EVERY FRAME</span>
                 <h2>Moments to remember</h2>
