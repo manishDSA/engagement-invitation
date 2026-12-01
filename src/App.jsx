@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CalendarDays, Clock, MapPin, Music2, Music, Heart, Sparkles,
@@ -56,6 +56,92 @@ function Petals() {
             opacity: petal.opacity
           }}
         />
+      ))}
+    </div>
+  );
+}
+
+const fireworkBursts = [
+  { left: "24%", top: "23%", delay: "0s" },
+  { left: "76%", top: "20%", delay: "0.2s" },
+  { left: "50%", top: "34%", delay: "0.4s" }
+];
+
+function Fireworks({ active }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (!active) return undefined;
+    setVisible(true);
+    const timer = setTimeout(() => setVisible(false), 2100);
+    return () => clearTimeout(timer);
+  }, [active]);
+
+  if (!visible) return null;
+
+  return (
+    <div className="fireworks-layer" aria-hidden="true">
+      {fireworkBursts.map((burst, burstIndex) => (
+        <div
+          className="firework-burst"
+          key={burst.left}
+          style={{ left: burst.left, top: burst.top }}
+        >
+          {Array.from({ length: 14 }, (_, index) => (
+            <span
+              className="firework-spark"
+              key={index}
+              style={{
+                "--spark-angle": `${(360 / 14) * index}deg`,
+                "--spark-distance": `${42 + (index % 3) * 9}px`,
+                "--spark-color": index % 3 === burstIndex ? "var(--gold-light)" : "#f2a4a8",
+                animationDelay: burst.delay
+              }}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CursorSparkles() {
+  const [sparkles, setSparkles] = useState([]);
+  const nextId = useRef(0);
+  const lastSparkleAt = useRef(0);
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return undefined;
+
+    const handlePointerMove = (event) => {
+      if (event.pointerType !== "mouse") return;
+      const now = performance.now();
+      if (now - lastSparkleAt.current < 55) return;
+      lastSparkleAt.current = now;
+
+      const sparkle = {
+        id: nextId.current++,
+        x: event.clientX,
+        y: event.clientY
+      };
+      setSparkles((current) => [...current.slice(-11), sparkle]);
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", handlePointerMove);
+  }, []);
+
+  return (
+    <div className="cursor-sparkle-layer" aria-hidden="true">
+      {sparkles.map((sparkle) => (
+        <span
+          className="cursor-sparkle"
+          key={sparkle.id}
+          style={{ left: sparkle.x, top: sparkle.y }}
+          onAnimationEnd={() => setSparkles((current) => current.filter((item) => item.id !== sparkle.id))}
+        >
+          ✧
+        </span>
       ))}
     </div>
   );
@@ -124,38 +210,11 @@ function Envelope({ onOpen }) {
   );
 }
 
-function MusicToggle() {
-  const [playing, setPlaying] = useState(false);
-  const [audio] = useState(() => {
-    if (typeof window === "undefined") return null;
-    const element = new Audio();
-    element.loop = true;
-    element.volume = 0.45;
-    return element;
-  });
-
-  const toggleMusic = async () => {
-    if (!audio) return;
-    if (playing) {
-      audio.pause();
-      setPlaying(false);
-    } else {
-      try {
-        audio.src = MUSIC_PATH;
-        await audio.play();
-        setPlaying(true);
-      } catch {
-        alert("Add your music file as public/music.mp3, then try again.");
-      }
-    }
-  };
-
-  useEffect(() => () => audio?.pause(), [audio]);
-
+function MusicToggle({ playing, musicError, onToggle }) {
   return (
-    <button className="music-toggle" onClick={toggleMusic} type="button" aria-label="Toggle background music">
+    <button className="music-toggle" onClick={onToggle} type="button" aria-label="Toggle background music">
       {playing ? <Music size={17} /> : <Music2 size={17} />}
-      <span>{playing ? "Music on" : "Music off"}</span>
+      <span>{playing ? "Music on" : musicError ? "Tap to retry" : "Music off"}</span>
     </button>
   );
 }
@@ -251,12 +310,54 @@ function RSVP() {
 
 export default function App() {
   const [opened, setOpened] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicError, setMusicError] = useState(false);
+  const [audio] = useState(() => {
+    if (typeof window === "undefined") return null;
+    const element = new Audio(MUSIC_PATH);
+    element.loop = true;
+    element.volume = 0.45;
+    element.preload = "auto";
+    return element;
+  });
+
+  useEffect(() => () => audio?.pause(), [audio]);
+
+  const playMusic = async () => {
+    if (!audio) return;
+    try {
+      await audio.play();
+      setMusicPlaying(true);
+      setMusicError(false);
+    } catch {
+      setMusicPlaying(false);
+      setMusicError(true);
+    }
+  };
+
+  const toggleMusic = () => {
+    if (!audio) return;
+    if (musicPlaying) {
+      audio.pause();
+      setMusicPlaying(false);
+      setMusicError(false);
+      return;
+    }
+    void playMusic();
+  };
+
+  const openInvitation = () => {
+    setOpened(true);
+    void playMusic();
+  };
 
   return (
     <main className="app">
       <div className="ambient-glow" aria-hidden="true" />
       <Petals />
-      <MusicToggle />
+      <Fireworks active={opened} />
+      <CursorSparkles />
+      <MusicToggle playing={musicPlaying} musicError={musicError} onToggle={toggleMusic} />
 
       <AnimatePresence mode="wait">
         {!opened ? (
@@ -277,7 +378,7 @@ export default function App() {
               <div className="opening-flower">✺</div>
               <h1>A Celebration<br />of Love</h1>
               <p>Two hearts. One beautiful beginning.</p>
-              <Envelope onOpen={() => setOpened(true)} />
+              <Envelope onOpen={openInvitation} />
               <span className="opening-bottom">A SPECIAL INVITATION FOR YOU</span>
             </div>
           </motion.section>

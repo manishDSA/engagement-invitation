@@ -41,7 +41,7 @@ Replace the sample photos in `public/images/` with your couple photos, keeping t
 
 ## Background music
 
-Place your chosen audio file at `public/music.mp3`. Use music you own or have permission to use. Music starts only when the visitor taps the Music toggle (browsers generally block autoplay).
+The supplied track in `public/music.mp3` starts when visitors open the invitation. They can pause or resume it with the Music toggle. Replace it only with audio you own or have permission to publish.
 
 ## RSVP email
 
