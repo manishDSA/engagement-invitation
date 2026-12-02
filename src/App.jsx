@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  CalendarDays, Clock, MapPin, Music2, Music, Heart, Sparkles,
+  CalendarDays, Clock, MapPin, Music2, Music, Heart, Palette, Sparkles,
   ChevronDown, Camera
 } from "lucide-react";
+
+const DEFAULT_THEME_COLOR = "#d8b574";
 
 // ✨ PERSONALIZE THESE DETAILS BEFORE PUBLISHING
 const EVENT = {
@@ -16,6 +18,43 @@ const EVENT = {
   address: "Mathura, India",
   message: "With the blessings of our families, we invite you to join us as we celebrate the beginning of a beautiful journey."
 };
+
+function getThemeVariables(color) {
+  if (color.toLowerCase() === DEFAULT_THEME_COLOR) return {};
+
+  const [red, green, blue] = color.slice(1).match(/.{2}/g).map((channel) => parseInt(channel, 16) / 255);
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const lightness = (max + min) / 2;
+  const difference = max - min;
+  let hue = 0;
+  let saturation = 0;
+
+  if (difference !== 0) {
+    saturation = difference / (1 - Math.abs(2 * lightness - 1));
+    if (max === red) hue = ((green - blue) / difference) % 6;
+    else if (max === green) hue = (blue - red) / difference + 2;
+    else hue = (red - green) / difference + 4;
+  }
+
+  hue = (hue * 60 + 360) % 360;
+  const paletteSaturation = Math.min(saturation * 100, 70);
+  const accentSaturation = Math.min(saturation * 100, 85);
+  const accentLightness = Math.max(55, Math.min(lightness * 100, 74));
+  const hsl = (l, s = paletteSaturation) => `hsl(${Math.round(hue)} ${Math.round(s)}% ${l}%)`;
+
+  return {
+    "--gold": hsl(accentLightness, accentSaturation),
+    "--gold-light": hsl(85, Math.max(0, accentSaturation - 8)),
+    "--petal-light": hsl(88, Math.max(0, accentSaturation - 12)),
+    "--petal-dark": hsl(68, accentSaturation),
+    "--maroon": hsl(12),
+    "--middle": hsl(9),
+    "--wine": hsl(20),
+    "--deep": hsl(6),
+    "--line": `hsla(${Math.round(hue)}, ${Math.round(paletteSaturation)}%, 68%, .42)`
+  };
+}
 
 // Add a music file at public/music.mp3 to enable the music toggle.
 const MUSIC_PATH = `${import.meta.env.BASE_URL}music.mp3`;
@@ -94,7 +133,7 @@ function Fireworks({ active }) {
               style={{
                 "--spark-angle": `${(360 / 14) * index}deg`,
                 "--spark-distance": `${42 + (index % 3) * 9}px`,
-                "--spark-color": index % 3 === burstIndex ? "var(--gold-light)" : "#f2a4a8",
+                "--spark-color": index % 3 === burstIndex ? "var(--gold-light)" : "var(--gold)",
                 animationDelay: burst.delay
               }}
             />
@@ -219,10 +258,79 @@ function MusicToggle({ playing, musicError, onToggle }) {
   );
 }
 
+function ThemePicker({ theme, color, onThemeChange, onColorChange }) {
+  const [open, setOpen] = useState(false);
+  const presets = [
+    { id: "default", label: "Classic", color: DEFAULT_THEME_COLOR },
+    { id: "transparent", label: "Transparent", color: "transparent" },
+    { id: "pink", label: "Pink", color: "#df8fac" },
+    { id: "cream", label: "Cream", color: "#d8bf93" }
+  ];
+
+  const selectPreset = (id) => {
+    onThemeChange(id);
+    if (id === "default") onColorChange(DEFAULT_THEME_COLOR);
+    setOpen(false);
+  };
+
+  return (
+    <div className="theme-control">
+      <button
+        className="theme-picker-button"
+        type="button"
+        aria-label="Choose invitation theme"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <Palette size={16} />
+        <span>Theme</span>
+      </button>
+      {open && (
+        <div className="theme-menu" role="group" aria-label="Invitation themes">
+          {presets.map((preset) => (
+            <button
+              className="theme-option"
+              type="button"
+              key={preset.id}
+              aria-pressed={theme === preset.id}
+              onClick={() => selectPreset(preset.id)}
+            >
+              <span
+                className={`theme-swatch${preset.id === "transparent" ? " theme-swatch-transparent" : ""}`}
+                style={preset.id === "transparent" ? undefined : { backgroundColor: preset.color }}
+              />
+              {preset.label}
+            </button>
+          ))}
+          <label className="theme-option theme-custom-option">
+            <span className="theme-swatch" style={{ backgroundColor: color }} />
+            Custom color
+            <input
+              type="color"
+              aria-label="Choose custom theme color"
+              value={color}
+              onChange={(event) => {
+                onColorChange(event.target.value);
+                onThemeChange("custom");
+              }}
+            />
+          </label>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   const [opened, setOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicError, setMusicError] = useState(false);
+  const [theme, setTheme] = useState("default");
+  const [themeColor, setThemeColor] = useState(DEFAULT_THEME_COLOR);
+  const themeVariables = useMemo(
+    () => theme === "custom" ? getThemeVariables(themeColor) : undefined,
+    [theme, themeColor]
+  );
   const [audio] = useState(() => {
     if (typeof window === "undefined") return null;
     const element = new Audio(MUSIC_PATH);
@@ -233,6 +341,16 @@ export default function App() {
   });
 
   useEffect(() => () => audio?.pause(), [audio]);
+
+  useEffect(() => {
+    const transparent = theme === "transparent";
+    document.documentElement.classList.toggle("transparent-theme", transparent);
+    document.body.classList.toggle("transparent-theme", transparent);
+    return () => {
+      document.documentElement.classList.remove("transparent-theme");
+      document.body.classList.remove("transparent-theme");
+    };
+  }, [theme]);
 
   const playMusic = async () => {
     if (!audio) return;
@@ -263,12 +381,18 @@ export default function App() {
   };
 
   return (
-    <main className="app">
+    <main className="app" data-theme={theme} style={themeVariables}>
       <div className="ambient-glow" aria-hidden="true" />
       <Petals />
       <Fireworks active={opened} />
       <CursorSparkles />
       <MusicToggle playing={musicPlaying} musicError={musicError} onToggle={toggleMusic} />
+      <ThemePicker
+        theme={theme}
+        color={themeColor}
+        onThemeChange={setTheme}
+        onColorChange={setThemeColor}
+      />
 
       <AnimatePresence mode="wait">
         {!opened ? (
