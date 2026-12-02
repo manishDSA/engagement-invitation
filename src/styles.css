@@ -38,7 +38,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes cursor-sparkle-fade { from { opacity: 1; translate: -50% -50%; scale: .65; } to { opacity: 0; translate: -50% -24px; scale: .1; } }
 .music-toggle { position: fixed; top: 18px; right: 18px; z-index: 20; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: rgba(43, 10, 21, .78); color: var(--gold-light); border-radius: 999px; padding: 10px 14px; cursor: pointer; backdrop-filter: blur(10px); font-size: 12px; }
 .opening-screen { min-height: 100svh; display: grid; place-items: center; padding: 28px 16px; position: relative; z-index: 1; }
-.opening-frame { position: relative; width: min(640px, 100%); min-height: 690px; padding: 52px 26px 36px; border: 1px solid rgba(216,181,116,.55); outline: 1px solid rgba(216,181,116,.12); outline-offset: 8px; display: flex; align-items: center; flex-direction: column; text-align: center; background-color: rgba(36,8,17,.92); background-image: linear-gradient(145deg, rgba(75,22,37,.4), rgba(36,8,17,.52)), var(--opening-background-image); background-position: center, center; background-size: cover, contain; background-repeat: no-repeat, no-repeat; box-shadow: 0 24px 90px rgba(0,0,0,.32); }
+.opening-frame { position: relative; width: min(640px, 100%); min-height: 840px; padding: 52px 26px 36px; border: 1px solid rgba(216,181,116,.55); outline: 1px solid rgba(216,181,116,.12); outline-offset: 8px; display: flex; align-items: center; flex-direction: column; text-align: center; background-color: rgba(36,8,17,.92); background-image: linear-gradient(145deg, rgba(75,22,37,.4), rgba(36,8,17,.52)), var(--opening-background-image); background-position: center, bottom; background-size: cover, cover; background-repeat: no-repeat, no-repeat; box-shadow: 0 24px 90px rgba(0,0,0,.32); }
 .corner { position: absolute; width: 30px; height: 30px; border-color: var(--gold); opacity: .8; }
 .corner-tl { top: 14px; left: 14px; border-top: 1px solid; border-left: 1px solid; }
 .corner-tr { top: 14px; right: 14px; border-top: 1px solid; border-right: 1px solid; }
@@ -117,11 +117,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-card small { color: var(--cream-muted); font-size: 11px; }
 .outline-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid var(--gold); color: var(--gold-light); text-decoration: none; padding: 12px 20px; font-size: 12px; letter-spacing: .06em; cursor: pointer; }
 .gallery-section { background: rgba(20,5,11,.24); }
-.gallery-grid { max-width: 1000px; margin: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-.gallery-item { min-width: 0; overflow: hidden; height: 300px; border: 1px solid var(--line); padding: 5px; background: rgba(216,181,116,.08); }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; filter: saturate(.82); }
-.gallery-item-2 { background: rgba(36,8,17,.92); }
-.gallery-item-2 img { object-fit: contain; }
+.gallery-grid { max-width: 1000px; margin: auto; display: flex; align-items: center; gap: 15px; }
+.gallery-item { flex: 1; min-width: 0; aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid var(--line); padding: 5px; background: rgba(216,181,116,.08); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.82); }
 .footer { text-align: center; padding: 65px 20px 40px; border-top: 1px solid rgba(216,181,116,.16); }
 .footer-flower { color: var(--gold); font-size: 32px; }
 .footer p { color: var(--cream-muted); font: italic 18px "Cormorant Garamond", serif; }
@@ -136,8 +134,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .section { padding: 65px 17px; }
   .details-grid { grid-template-columns: 1fr; gap: 12px; }
   .detail-card { min-height: 0; padding: 22px; }
-  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .gallery-item { height: 210px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px; }
   .countdown-unit { min-width: calc(50% - 16px); }
   .music-toggle { top: 12px; right: 12px; padding: 9px 11px; }
 }
