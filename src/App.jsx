@@ -9,8 +9,8 @@ const DEFAULT_THEME_COLOR = "#d8b574";
 
 // ✨ PERSONALIZE THESE DETAILS BEFORE PUBLISHING
 const EVENT = {
-  groom: "Lokendra Solanki",
-  bride: "Ayushi Sharma",
+  groom: "Lokendra",
+  bride: "Ayushi",
   date: "2026-12-14T19:00:00", // YYYY-MM-DDTHH:mm:ss (local time)
   displayDate: "14 December 2026",
   time: "1:00 PM",
@@ -62,8 +62,7 @@ const BACKGROUND_IMAGE_PATH = `${import.meta.env.BASE_URL}images/background_imag
 
 const galleryImages = [
   `${import.meta.env.BASE_URL}images/engagement-1.jpg`,
-  BACKGROUND_IMAGE_PATH,
-  `${import.meta.env.BASE_URL}images/engagement-3.jpg`
+  BACKGROUND_IMAGE_PATH
 ];
 
 function Petals() {
