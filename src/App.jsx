@@ -322,6 +322,8 @@ function ThemePicker({ theme, color, onThemeChange, onColorChange }) {
 
 export default function App() {
   const [opened, setOpened] = useState(false);
+  const [celebrationCount, setCelebrationCount] = useState(0);
+  const [detailsCelebrating, setDetailsCelebrating] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicError, setMusicError] = useState(false);
   const [theme, setTheme] = useState("default");
@@ -340,6 +342,12 @@ export default function App() {
   });
 
   useEffect(() => () => audio?.pause(), [audio]);
+
+  useEffect(() => {
+    if (!detailsCelebrating) return undefined;
+    const timer = window.setTimeout(() => setDetailsCelebrating(false), 1900);
+    return () => window.clearTimeout(timer);
+  }, [detailsCelebrating]);
 
   useEffect(() => {
     const transparent = theme === "transparent";
@@ -376,14 +384,21 @@ export default function App() {
 
   const openInvitation = () => {
     setOpened(true);
+    setCelebrationCount((count) => count + 1);
     void playMusic();
+  };
+
+  const celebrate = () => {
+    setCelebrationCount((count) => count + 1);
+    setDetailsCelebrating(false);
+    window.requestAnimationFrame(() => setDetailsCelebrating(true));
   };
 
   return (
     <main className="app" data-theme={theme} style={themeVariables}>
       <div className="ambient-glow" aria-hidden="true" />
       <Petals />
-      <Fireworks active={opened} />
+      <Fireworks active={celebrationCount} />
       <CursorSparkles />
       <MusicToggle playing={musicPlaying} musicError={musicError} onToggle={toggleMusic} />
       <ThemePicker
@@ -442,7 +457,7 @@ export default function App() {
                 <p className="event-label">ENGAGEMENT CEREMONY</p>
                 <h2 className="hero-date">{EVENT.displayDate}</h2>
                 <p className="hero-time">{EVENT.time}</p>
-                <a className="gold-button hero-button" href="#details">Celebrate with us <ChevronDown size={16} /></a>
+                <a className="gold-button hero-button" href="#details" onClick={celebrate}>Celebrate with us <ChevronDown size={16} /></a>
                 <div className="hero-bottom-flower">✺</div>
               </div>
             </header>
@@ -456,7 +471,10 @@ export default function App() {
               <Countdown targetDate={EVENT.date} />
             </section>
 
-            <section className="details-section section" id="details">
+            <section
+              className={`details-section section${detailsCelebrating ? " celebrating" : ""}`}
+              id="details"
+            >
               <div className="section-heading">
                 <span className="eyebrow">SAVE THE DATE</span>
                 <h2>Join our celebration</h2>

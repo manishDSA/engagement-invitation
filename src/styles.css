@@ -138,6 +138,23 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .countdown-number { display: block; font: 500 clamp(34px, 6vw, 52px) "Cormorant Garamond", serif; color: var(--gold-light); }
 .countdown-label { display: block; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--cream-muted); margin-top: 5px; }
 .details-section { text-align: center; }
+.details-section.celebrating { animation: celebration-glow 1.8s ease-out both; }
+@keyframes celebration-glow {
+  0% { box-shadow: inset 0 0 0 rgba(216,181,116,0); }
+  35% { box-shadow: inset 0 0 90px rgba(216,181,116,.22); }
+  100% { box-shadow: inset 0 0 0 rgba(216,181,116,0); }
+}
+.details-section.celebrating .section-heading,
+.details-section.celebrating .detail-card,
+.details-section.celebrating .outline-button {
+  animation: celebration-rise .72s cubic-bezier(.2,.75,.25,1) both;
+}
+.details-section.celebrating .detail-card:nth-of-type(2) { animation-delay: .12s; }
+.details-section.celebrating .detail-card:nth-of-type(3) { animation-delay: .24s; }
+@keyframes celebration-rise {
+  from { opacity: 0; transform: translateY(18px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .details-grid { max-width: 1000px; margin: 0 auto 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .detail-card { border: 1px solid var(--line); background: color-mix(in srgb, var(--wine) 16%, transparent); padding: 28px 18px; min-height: 190px; }
 .detail-card svg { color: var(--gold); width: 25px; height: 25px; }
