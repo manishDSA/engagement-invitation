@@ -2,21 +2,127 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CalendarDays, Clock, MapPin, Music2, Music, Heart, Palette, Sparkles,
-  ChevronDown, Camera
+  ChevronDown, Camera, Languages
 } from "lucide-react";
 
 const DEFAULT_THEME_COLOR = "#d8b574";
 
+const TRANSLATIONS = {
+  en: {
+    documentTitle: "Engagement Invitation | A Beautiful Beginning",
+    groom: "Lokendra",
+    bride: "Ayushi",
+    displayDate: "14 December 2026",
+    displayTime: "1:00 PM",
+    address: "Mathura, India",
+    message: "With the blessings of our families, we invite you to join us as we celebrate the beginning of a beautiful journey.",
+    days: "Days",
+    hours: "Hours",
+    minutes: "Minutes",
+    seconds: "Seconds",
+    openInvitation: "Open your engagement invitation",
+    youreInvited: "YOU'RE INVITED",
+    tapToOpen: "Tap to open invitation",
+    open: "Open",
+    toggleMusic: "Toggle background music",
+    musicOn: "Music on",
+    musicOff: "Music off",
+    tapToRetry: "Tap to retry",
+    chooseTheme: "Choose invitation theme",
+    themes: "Invitation themes",
+    theme: "Theme",
+    classic: "Classic",
+    glass: "Glass",
+    transparent: "Transparent",
+    pink: "Pink",
+    cream: "Cream",
+    customColor: "Custom color",
+    chooseColor: "Choose custom theme color",
+    chooseLanguage: "Choose language",
+    language: "Language",
+    engagementInvitation: "ENGAGEMENT INVITATION",
+    celebrationOfLove: <>A Celebration<br />of Love</>,
+    twoHearts: "Two hearts. One beautiful beginning.",
+    specialInvitation: "A SPECIAL INVITATION FOR YOU",
+    togetherWithFamilies: "Together with our families",
+    engagementCeremony: "ENGAGEMENT CEREMONY",
+    celebrateWithUs: "Celebrate with us",
+    bigDay: "THE BIG DAY IS ALMOST HERE",
+    countingMoments: "Counting the moments",
+    saveDate: "SAVE THE DATE",
+    joinCelebration: "Join our celebration",
+    date: "The Date",
+    time: "The Time",
+    venue: "The Venue",
+    directions: "Get directions",
+    loveInEveryFrame: "LOVE IN EVERY FRAME",
+    momentsToRemember: "Moments to remember",
+    photoAlt: "Engagement celebration photo",
+    fromFamilies: "With love, from our families to yours",
+    thankYou: "Thank you for being part of our happiness.",
+    madeWithLove: "MADE WITH LOVE"
+  },
+  hi: {
+    documentTitle: "सगाई का निमंत्रण | एक खूबसूरत शुरुआत",
+    groom: "लोकेन्द्र",
+    bride: "आयुषी",
+    displayDate: "१४ दिसंबर २०२६",
+    displayTime: "दोपहर १:०० बजे",
+    address: "मथुरा, भारत",
+    message: "अपने परिवारों के आशीर्वाद से, हम आपको अपनी खूबसूरत नई यात्रा की शुरुआत के जश्न में शामिल होने के लिए आमंत्रित करते हैं।",
+    days: "दिन",
+    hours: "घंटे",
+    minutes: "मिनट",
+    seconds: "सेकंड",
+    openInvitation: "सगाई का निमंत्रण खोलें",
+    youreInvited: "आप आमंत्रित हैं",
+    tapToOpen: "निमंत्रण खोलने के लिए टैप करें",
+    open: "खोलें",
+    toggleMusic: "पृष्ठभूमि संगीत चालू या बंद करें",
+    musicOn: "संगीत चालू",
+    musicOff: "संगीत बंद",
+    tapToRetry: "फिर से चलाने के लिए टैप करें",
+    chooseTheme: "निमंत्रण की थीम चुनें",
+    themes: "निमंत्रण की थीम",
+    theme: "थीम",
+    classic: "क्लासिक",
+    glass: "ग्लास",
+    transparent: "पारदर्शी",
+    pink: "गुलाबी",
+    cream: "क्रीम",
+    customColor: "अपना रंग चुनें",
+    chooseColor: "थीम का मनचाहा रंग चुनें",
+    chooseLanguage: "भाषा चुनें",
+    language: "भाषा",
+    engagementInvitation: "सगाई का निमंत्रण",
+    celebrationOfLove: <>प्रेम का<br />उत्सव</>,
+    twoHearts: "दो दिल। एक खूबसूरत शुरुआत।",
+    specialInvitation: "आपके लिए एक खास निमंत्रण",
+    togetherWithFamilies: "अपने परिवारों के साथ",
+    engagementCeremony: "सगाई समारोह",
+    celebrateWithUs: "हमारे साथ जश्न मनाएँ",
+    bigDay: "शुभ दिन आने वाला है",
+    countingMoments: "खास पलों की उलटी गिनती",
+    saveDate: "तारीख याद रखें",
+    joinCelebration: "हमारे जश्न में शामिल हों",
+    date: "तारीख",
+    time: "समय",
+    venue: "स्थान",
+    directions: "रास्ता देखें",
+    loveInEveryFrame: "हर तस्वीर में प्यार",
+    momentsToRemember: "यादगार पल",
+    photoAlt: "सगाई समारोह की तस्वीर",
+    fromFamilies: "हमारे परिवारों की ओर से आपको ढेर सारा प्यार",
+    thankYou: "हमारी खुशियों का हिस्सा बनने के लिए धन्यवाद।",
+    madeWithLove: "प्यार से बनाया गया"
+  }
+};
+
 // ✨ PERSONALIZE THESE DETAILS BEFORE PUBLISHING
 const EVENT = {
-  groom: "Lokendra",
-  bride: "Ayushi",
   date: "2026-12-14T19:00:00", // YYYY-MM-DDTHH:mm:ss (local time)
-  displayDate: "14 December 2026",
-  time: "1:00 PM",
   venue: "Wingston A Treehouse Hotel",
-  address: "Mathura, India",
-  message: "With the blessings of our families, we invite you to join us as we celebrate the beginning of a beautiful journey."
+  address: "Mathura, India"
 };
 
 function getThemeVariables(color) {
@@ -185,7 +291,7 @@ function CursorSparkles() {
   );
 }
 
-function Countdown({ targetDate }) {
+function Countdown({ targetDate, labels }) {
   const [remaining, setRemaining] = useState(() => calculateTime(targetDate));
 
   useEffect(() => {
@@ -194,10 +300,10 @@ function Countdown({ targetDate }) {
   }, [targetDate]);
 
   const units = [
-    ["Days", remaining.days],
-    ["Hours", remaining.hours],
-    ["Minutes", remaining.minutes],
-    ["Seconds", remaining.seconds]
+    ["days", remaining.days],
+    ["hours", remaining.hours],
+    ["minutes", remaining.minutes],
+    ["seconds", remaining.seconds]
   ];
 
   return (
@@ -205,7 +311,7 @@ function Countdown({ targetDate }) {
       {units.map(([label, value]) => (
         <div className="countdown-unit" key={label}>
           <span className="countdown-number">{String(value).padStart(2, "0")}</span>
-          <span className="countdown-label">{label}</span>
+          <span className="countdown-label">{labels[label]}</span>
         </div>
       ))}
     </div>
@@ -222,48 +328,49 @@ function calculateTime(targetDate) {
   };
 }
 
-function Envelope({ onOpen }) {
+function Envelope({ onOpen, labels }) {
   return (
     <motion.button
       className="envelope-button"
       type="button"
       onClick={onOpen}
-      aria-label="Open your engagement invitation"
+      aria-label={labels.openInvitation}
       whileHover={{ scale: 1.035 }}
       whileTap={{ scale: 0.97 }}
     >
       <div className="envelope">
         <div className="envelope-back" />
         <div className="envelope-letter">
-          <span className="letter-mini">YOU'RE INVITED</span>
+          <span className="letter-mini">{labels.youreInvited}</span>
           <span className="letter-heart">♡</span>
         </div>
         <div className="envelope-flap" />
         <div className="envelope-front" />
         <div className="wax-seal">♡</div>
       </div>
-      <span className="open-hint">Tap to open invitation</span>
-      <span className="tap-pulse"><Heart size={13} fill="currentColor" /> Open</span>
+      <span className="open-hint">{labels.tapToOpen}</span>
+      <span className="tap-pulse"><Heart size={13} fill="currentColor" /> {labels.open}</span>
     </motion.button>
   );
 }
 
-function MusicToggle({ playing, musicError, onToggle }) {
+function MusicToggle({ playing, musicError, onToggle, labels }) {
   return (
-    <button className="music-toggle" onClick={onToggle} type="button" aria-label="Toggle background music">
+    <button className="music-toggle" onClick={onToggle} type="button" aria-label={labels.toggleMusic}>
       {playing ? <Music size={17} /> : <Music2 size={17} />}
-      <span>{playing ? "Music on" : musicError ? "Tap to retry" : "Music off"}</span>
+      <span>{playing ? labels.musicOn : musicError ? labels.tapToRetry : labels.musicOff}</span>
     </button>
   );
 }
 
-function ThemePicker({ theme, color, onThemeChange, onColorChange }) {
+function ThemePicker({ theme, color, onThemeChange, onColorChange, labels }) {
   const [open, setOpen] = useState(false);
   const presets = [
-    { id: "default", label: "Classic", color: DEFAULT_THEME_COLOR },
-    { id: "transparent", label: "Transparent", color: "transparent" },
-    { id: "pink", label: "Pink", color: "#df8fac" },
-    { id: "cream", label: "Cream", color: "#d8bf93" }
+    { id: "default", label: labels.classic, color: DEFAULT_THEME_COLOR },
+    { id: "glass", label: labels.glass, color: "rgba(255, 244, 228, .42)" },
+    { id: "transparent", label: labels.transparent, color: "transparent" },
+    { id: "pink", label: labels.pink, color: "#df8fac" },
+    { id: "cream", label: labels.cream, color: "#d8bf93" }
   ];
 
   const selectPreset = (id) => {
@@ -277,15 +384,15 @@ function ThemePicker({ theme, color, onThemeChange, onColorChange }) {
       <button
         className="theme-picker-button"
         type="button"
-        aria-label="Choose invitation theme"
+        aria-label={labels.chooseTheme}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
         <Palette size={16} />
-        <span>Theme</span>
+        <span>{labels.theme}</span>
       </button>
       {open && (
-        <div className="theme-menu" role="group" aria-label="Invitation themes">
+        <div className="theme-menu" role="group" aria-label={labels.themes}>
           {presets.map((preset) => (
             <button
               className="theme-option"
@@ -303,10 +410,10 @@ function ThemePicker({ theme, color, onThemeChange, onColorChange }) {
           ))}
           <label className="theme-option theme-custom-option">
             <span className="theme-swatch" style={{ backgroundColor: color }} />
-            Custom color
+            {labels.customColor}
             <input
               type="color"
-              aria-label="Choose custom theme color"
+              aria-label={labels.chooseColor}
               value={color}
               onChange={(event) => {
                 onColorChange(event.target.value);
@@ -320,10 +427,55 @@ function ThemePicker({ theme, color, onThemeChange, onColorChange }) {
   );
 }
 
+function LanguagePicker({ language, onLanguageChange, labels }) {
+  const [open, setOpen] = useState(false);
+  const languages = [
+    { id: "en", label: "English", code: "EN" },
+    { id: "hi", label: "हिन्दी", code: "हि" }
+  ];
+
+  return (
+    <div className="language-control">
+      <button
+        className="theme-picker-button language-picker-button"
+        type="button"
+        aria-label={labels.chooseLanguage}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <Languages size={16} />
+        <span className="language-name">{labels.language}</span>
+        <span className="language-current">{language === "en" ? "EN" : "हि"}</span>
+      </button>
+      {open && (
+        <div className="theme-menu language-menu" role="group" aria-label={labels.chooseLanguage}>
+          {languages.map((option) => (
+            <button
+              className="theme-option"
+              type="button"
+              key={option.id}
+              aria-pressed={language === option.id}
+              onClick={() => {
+                onLanguageChange(option.id);
+                setOpen(false);
+              }}
+            >
+              <span className="language-option-code" aria-hidden="true">{option.code}</span>
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   const [opened, setOpened] = useState(false);
   const [celebrationCount, setCelebrationCount] = useState(0);
   const [detailsCelebrating, setDetailsCelebrating] = useState(false);
+  const [language, setLanguage] = useState("en");
+  const copy = TRANSLATIONS[language];
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicError, setMusicError] = useState(false);
   const [theme, setTheme] = useState("default");
@@ -342,6 +494,11 @@ export default function App() {
   });
 
   useEffect(() => () => audio?.pause(), [audio]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = copy.documentTitle;
+  }, [language]);
 
   useEffect(() => {
     if (!detailsCelebrating) return undefined;
@@ -395,18 +552,22 @@ export default function App() {
   };
 
   return (
-    <main className="app" data-theme={theme} style={themeVariables}>
+    <main className="app" data-theme={theme} lang={language} style={themeVariables}>
       <div className="ambient-glow" aria-hidden="true" />
       <Petals />
       <Fireworks active={celebrationCount} />
       <CursorSparkles />
-      <MusicToggle playing={musicPlaying} musicError={musicError} onToggle={toggleMusic} />
-      <ThemePicker
-        theme={theme}
-        color={themeColor}
-        onThemeChange={setTheme}
-        onColorChange={setThemeColor}
-      />
+      <div className="top-controls">
+        <LanguagePicker language={language} onLanguageChange={setLanguage} labels={copy} />
+        <ThemePicker
+          theme={theme}
+          color={themeColor}
+          onThemeChange={setTheme}
+          onColorChange={setThemeColor}
+          labels={copy}
+        />
+        <MusicToggle playing={musicPlaying} musicError={musicError} onToggle={toggleMusic} labels={copy} />
+      </div>
 
       <AnimatePresence mode="wait">
         {!opened ? (
@@ -426,12 +587,12 @@ export default function App() {
               <div className="corner corner-tr" />
               <div className="corner corner-bl" />
               <div className="corner corner-br" />
-              <span className="opening-top">WITH LOVE & BLESSINGS</span>
+              <span className="opening-top">{copy.engagementInvitation}</span>
               <div className="opening-flower">✺</div>
-              <h1>A Celebration<br />of Love</h1>
-              <p>Two hearts. One beautiful beginning.</p>
-              <Envelope onOpen={openInvitation} />
-              <span className="opening-bottom">A SPECIAL INVITATION FOR YOU</span>
+              <h1>{copy.celebrationOfLove}</h1>
+              <p>{copy.twoHearts}</p>
+              <Envelope onOpen={openInvitation} labels={copy} />
+              <span className="opening-bottom">{copy.specialInvitation}</span>
             </div>
           </motion.section>
         ) : (
@@ -446,29 +607,29 @@ export default function App() {
               <div className="hero-frame">
                 <span className="eyebrow">॥ शुभ अवसर ॥</span>
                 <div className="hero-flower">❋</div>
-                <p className="invite-line">Together with our families</p>
+                <p className="invite-line">{copy.togetherWithFamilies}</p>
                 <h1 className="couple-names">
-                  {EVENT.groom}
+                  {copy.groom}
                   <span className="name-ampersand">&</span>
-                  {EVENT.bride}
+                  {copy.bride}
                 </h1>
-                <p className="hero-message">{EVENT.message}</p>
+                <p className="hero-message">{copy.message}</p>
                 <div className="hero-divider"><span>❦</span></div>
-                <p className="event-label">ENGAGEMENT CEREMONY</p>
-                <h2 className="hero-date">{EVENT.displayDate}</h2>
-                <p className="hero-time">{EVENT.time}</p>
-                <a className="gold-button hero-button" href="#details" onClick={celebrate}>Celebrate with us <ChevronDown size={16} /></a>
+                <p className="event-label">{copy.engagementCeremony}</p>
+                <h2 className="hero-date">{copy.displayDate}</h2>
+                <p className="hero-time">{copy.displayTime}</p>
+                <a className="gold-button hero-button" href="#details" onClick={celebrate}>{copy.celebrateWithUs} <ChevronDown size={16} /></a>
                 <div className="hero-bottom-flower">✺</div>
               </div>
             </header>
 
             <section className="countdown-section section">
               <div className="section-heading">
-                <span className="eyebrow">THE BIG DAY IS ALMOST HERE</span>
-                <h2>Counting the moments</h2>
+                <span className="eyebrow">{copy.bigDay}</span>
+                <h2>{copy.countingMoments}</h2>
                 <span className="ornament">❦</span>
               </div>
-              <Countdown targetDate={EVENT.date} />
+              <Countdown targetDate={EVENT.date} labels={copy} />
             </section>
 
             <section
@@ -476,48 +637,48 @@ export default function App() {
               id="details"
             >
               <div className="section-heading">
-                <span className="eyebrow">SAVE THE DATE</span>
-                <h2>Join our celebration</h2>
+                <span className="eyebrow">{copy.saveDate}</span>
+                <h2>{copy.joinCelebration}</h2>
                 <span className="ornament">❦</span>
               </div>
               <div className="details-grid">
                 <article className="detail-card">
                   <CalendarDays />
-                  <h3>The Date</h3>
-                  <p>{EVENT.displayDate}</p>
+                  <h3>{copy.date}</h3>
+                  <p>{copy.displayDate}</p>
                 </article>
                 <article className="detail-card">
                   <Clock />
-                  <h3>The Time</h3>
-                  <p>{EVENT.time}</p>
+                  <h3>{copy.time}</h3>
+                  <p>{copy.displayTime}</p>
                 </article>
                 <article className="detail-card">
                   <MapPin />
-                  <h3>The Venue</h3>
+                  <h3>{copy.venue}</h3>
                   <p>{EVENT.venue}</p>
-                  <small>{EVENT.address}</small>
+                  <small>{copy.address}</small>
                 </article>
               </div>
               <a
-                className="outline-button"
+                className="gold-button directions-button"
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(EVENT.venue + " " + EVENT.address)}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                <MapPin size={16} /> Get directions
+                <MapPin size={16} /> {copy.directions}
               </a>
             </section>
 
             <section className="gallery-section section">
               <div className="section-heading">
-                <span className="eyebrow">LOVE IN EVERY FRAME</span>
-                <h2>Moments to remember</h2>
+                <span className="eyebrow">{copy.loveInEveryFrame}</span>
+                <h2>{copy.momentsToRemember}</h2>
                 <span className="ornament"><Camera size={18} /></span>
               </div>
               <div className="gallery-grid">
                 {galleryImages.map((src, index) => (
                   <div className={`gallery-item gallery-item-${index + 1}`} key={src}>
-                    <img src={src} alt={`Engagement celebration photo ${index + 1}`} loading="lazy" />
+                    <img src={src} alt={`${copy.photoAlt} ${index + 1}`} loading="lazy" />
                   </div>
                 ))}
               </div>
@@ -525,10 +686,10 @@ export default function App() {
 
             <footer className="footer">
               <span className="footer-flower">✺</span>
-              <p>With love, from our families to yours</p>
-              <h2>{EVENT.groom} <span>♡</span> {EVENT.bride}</h2>
-              <p className="footer-thanks">Thank you for being part of our happiness.</p>
-              <span className="eyebrow">MADE WITH LOVE</span>
+              <p>{copy.fromFamilies}</p>
+              <h2>{copy.groom} <span>♡</span> {copy.bride}</h2>
+              <p className="footer-thanks">{copy.thankYou}</p>
+              <span className="eyebrow">{copy.madeWithLove}</span>
             </footer>
           </motion.div>
         )}
