@@ -13,7 +13,7 @@ const TRANSLATIONS = {
     groom: "Lokendra",
     bride: "Ayushi",
     displayDate: "14 December 2026",
-    displayTime: "1:00 PM",
+    displayTime: "12:00 PM",
     address: "Mathura, India",
     message: "With the blessings of our families, we invite you to join us as we celebrate the beginning of a beautiful journey.",
     days: "Days",
@@ -609,9 +609,9 @@ export default function App() {
                 <div className="hero-flower">❋</div>
                 <p className="invite-line">{copy.togetherWithFamilies}</p>
                 <h1 className="couple-names">
-                  {copy.groom}
-                  <span className="name-ampersand">&</span>
                   {copy.bride}
+                  <span className="name-ampersand">&</span>
+                  {copy.groom}
                 </h1>
                 <p className="hero-message">{copy.message}</p>
                 <div className="hero-divider"><span>❦</span></div>
@@ -687,7 +687,7 @@ export default function App() {
             <footer className="footer">
               <span className="footer-flower">✺</span>
               <p>{copy.fromFamilies}</p>
-              <h2>{copy.groom} <span>♡</span> {copy.bride}</h2>
+              <h2>{copy.bride} <span>♡</span> {copy.groom}</h2>
               <p className="footer-thanks">{copy.thankYou}</p>
               <span className="eyebrow">{copy.madeWithLove}</span>
             </footer>
